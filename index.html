@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدى البلاد · تصميم مقترح</title>
+<meta name="claude:search" content="تصميم مقترح لموقع شركة مدى البلاد للتجارة العامة في بغداد: واجهة عرض فاخرة لمنتجات الأرز والشاي والقهوة والمعلبات والزيوت وعلامة جوكر. صفحة داكنة بلون الليل والذهب مع مدار منتجات متحرك ومعرض صور وقصة الشركة وأرقام التواصل. A showcase company website redesign concept for an Iraqi food importer.">
+<meta name="theme-color" content="#070b24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#070b24; --night2:#0c1440; --navy:#13297d; --royal:#1d3fb0;
+  --gold:#e2a93b; --gold2:#f7dc8e; --gold3:#b9781a;
+  --ivory:#f7f1e3; --ivory2:#efe5cf; --ink:#0b1033; --mute:#5b6183;
+  --line:rgba(247,220,142,.22);
+  --ggrad:linear-gradient(115deg,#b9781a 0%,#e2a93b 30%,#f7dc8e 50%,#e2a93b 70%,#b9781a 100%);
+  --disp:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--night);color:var(--ivory);font:16px/1.75 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.15;font-weight:800}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font:600 14px/1 var(--disp)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--ggrad);border-radius:2px}
+.h2{font-size:clamp(30px,6.2vw,52px);margin:14px 0 14px}
+.lead{font-size:17px;color:rgba(247,241,227,.78);max-width:62ch}
+.gtext{background:var(--ggrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;text-decoration:none;font:700 16px/1 var(--disp);transition:transform .25s,box-shadow .25s}
+.btn.gold{background:var(--ggrad);background-size:200% 100%;color:#2a1a02;box-shadow:0 10px 30px -8px rgba(226,169,59,.6)}
+.btn.ghost{background:rgba(247,241,227,.06);border:1px solid var(--line);color:var(--ivory)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+section{position:relative}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;background:var(--night);display:grid;place-items:center;animation:spOut .6s 1.7s forwards;pointer-events:none}
+#splash .in{display:grid;justify-items:center;gap:18px}
+#splash img{width:150px;clip-path:inset(0 100% 0 0);animation:wipe 1s .1s cubic-bezier(.7,0,.2,1) forwards}
+#splash b{font:900 30px/1 var(--disp);letter-spacing:.5px;opacity:0;animation:fadeUp .7s .75s forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s;background:linear-gradient(rgba(5,8,28,.75),rgba(5,8,28,0))}
+header.solid{background:rgba(7,11,36,.94);box-shadow:0 1px 0 var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:46px}
+.brand span{font:800 19px/1.1 var(--disp)}
+.brand small{display:block;font:500 10px/1.2 var(--disp);color:var(--gold2);letter-spacing:.6px}
+nav.desk{display:none;gap:26px}
+nav.desk a{text-decoration:none;font:600 15px/1 var(--disp);color:rgba(247,241,227,.85)}
+nav.desk a:hover{color:var(--gold2)}
+.burger{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(247,241,227,.05);display:grid;place-items:center}
+.burger i{display:block;width:20px;height:2px;background:var(--ivory);box-shadow:0 -6px 0 var(--ivory),0 6px 0 var(--ivory);border-radius:2px}
+@media(min-width:980px){nav.desk{display:flex}.burger{display:none}}
+#menu{position:fixed;inset:0;z-index:60;background:rgba(5,8,26,.97);display:flex;flex-direction:column;justify-content:center;padding:30px;gap:6px;opacity:0;visibility:hidden;transition:.35s}
+#menu.open{opacity:1;visibility:visible}
+#menu a{font:800 30px/1.6 var(--disp);text-decoration:none;color:var(--ivory)}
+#menu a:hover{color:var(--gold2)}
+#menu .x{position:absolute;top:14px;left:16px;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:none;font-size:26px;line-height:1}
+.badge{position:fixed;z-index:55;bottom:14px;left:14px;padding:8px 14px;border-radius:999px;background:rgba(7,11,36,.9);border:1px solid var(--line);font:600 12.5px/1 var(--disp);color:var(--gold2);display:flex;gap:8px;align-items:center}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+/* hero */
+#hero{min-height:100svh;padding-top:84px;overflow:hidden;display:flex;flex-direction:column;
+ background:radial-gradient(120% 70% at 50% 100%,#3a2a12 0%,#1b1838 35%,transparent 70%),linear-gradient(180deg,#05081c 0%,#0a1240 55%,#121a52 100%)}
+#hero .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.beam{position:absolute;top:-30%;right:12%;width:34vmax;height:170%;background:linear-gradient(90deg,transparent,rgba(247,220,142,.16) 40%,rgba(247,220,142,.28) 50%,rgba(247,220,142,.16) 60%,transparent);transform:rotate(-38deg);animation:beam 9s ease-in-out infinite alternate;will-change:translate}
+.beam.b2{right:58%;width:16vmax;opacity:.5;animation-duration:12s}
+@keyframes beam{from{translate:-6vw 0}to{translate:6vw 0}}
+.dust{position:absolute;inset:0 0 auto;height:200%;will-change:transform;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#f7dc8e,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 86% 42%,#f7dc8e,transparent),radial-gradient(1px 1px at 32% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 28%,#f7dc8e,transparent),radial-gradient(1px 1px at 22% 72%,#fff,transparent),radial-gradient(1.4px 1.4px at 92% 70%,#f7dc8e,transparent),radial-gradient(1px 1px at 62% 62%,#fff,transparent);background-size:420px 420px;opacity:.55;animation:drift 40s linear infinite}
+@keyframes drift{to{transform:translateY(-420px)}}
+.off *,.off{animation-play-state:paused!important}
+.hcopy{position:relative;text-align:center;padding-top:clamp(10px,4vh,50px)}
+.hcopy .eyebrow{justify-content:center}
+.hcopy h1{font-size:clamp(50px,13vw,110px);font-weight:900;margin:10px 0 6px;letter-spacing:-.5px}
+.hcopy h1 .gtext{display:inline-block}
+.hcopy p{margin:0 auto;max-width:36ch;color:rgba(247,241,227,.8);font-size:clamp(16px,2.4vw,19px)}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.stage{position:relative;flex:1;min-height:clamp(380px,52vh,520px);margin-top:6px;touch-action:pan-y;user-select:none}
+.horizon{position:absolute;left:50%;bottom:13%;width:min(980px,120vw);height:clamp(90px,16vw,170px);translate:-50% 0;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(247,220,142,.55),rgba(226,169,59,.18) 55%,transparent 75%);filter:blur(2px)}
+.ring{position:absolute;left:50%;bottom:15%;width:min(860px,104vw);height:clamp(80px,14vw,150px);translate:-50% 0;border-radius:50%;border:1.5px solid rgba(247,220,142,.55);box-shadow:0 0 40px rgba(247,220,142,.25),inset 0 0 40px rgba(247,220,142,.12)}
+.orb{position:absolute;left:50%;bottom:21%;width:clamp(128px,24vw,270px);aspect-ratio:3/4;margin-left:calc(clamp(128px,24vw,270px) / -2);will-change:transform,opacity;cursor:pointer;background:none;border:0;padding:0}
+.orb img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.bigw{position:absolute;left:0;right:0;bottom:30%;text-align:center;font:900 clamp(150px,44vw,420px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px rgba(247,220,142,.16);pointer-events:none}
+@media(max-width:700px){.orb{bottom:27%;width:40vw;margin-left:-20vw}.ring{bottom:21%}.horizon{bottom:19%}.bigw{bottom:36%}.stage{min-height:420px}}
+.stagehint{position:absolute;bottom:4%;left:0;right:0;text-align:center;font:500 13px/1 var(--disp);color:rgba(247,241,227,.55)}
+
+/* ticker */
+.ticker{background:var(--ggrad);color:#22170a;overflow:hidden;contain:paint;padding:16px 0;border-block:1px solid #f7dc8e}
+.ticker .tr{display:flex;gap:44px;width:max-content;animation:tick 34s linear infinite;will-change:transform;font:800 clamp(20px,3.4vw,28px)/1 var(--disp)}
+.ticker .tr span{display:flex;align-items:center;gap:44px;white-space:nowrap}
+.ticker .tr span::after{content:"✦";font-size:.6em;opacity:.7}
+@keyframes tick{to{transform:translateX(50%)}}
+
+/* about */
+.ivory{background:var(--ivory);color:var(--ink)}
+.ivory .eyebrow{color:var(--gold3)}
+.ivory .lead{color:var(--mute)}
+#about{padding:clamp(70px,11vw,130px) 0;background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e2a93b' stroke-opacity='.13'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3C/g%3E%3C/svg%3E")}
+.manifesto{font:800 clamp(28px,5.6vw,58px)/1.3 var(--disp);margin:18px 0 34px;max-width:20ch}
+.manifesto .w{opacity:.16;transition:opacity .5s}
+.manifesto.in .w{opacity:1}
+.agrid{display:grid;gap:28px}
+@media(min-width:900px){.agrid{grid-template-columns:1.1fr .9fr;align-items:start;gap:60px}}
+.brands4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.brands4 div{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 14px 34px -22px rgba(11,16,51,.45);border:1px solid #eadcbc}
+.brands4 b{display:block;font:900 26px/1.2 var(--disp);color:var(--navy)}
+.brands4 small{color:var(--mute);font-size:13px}
+.joinfo{display:flex;gap:16px;align-items:center;margin-top:24px;padding:18px;border-radius:22px;background:var(--night);color:var(--ivory)}
+.joinfo img{width:92px;flex:none}
+.joinfo p{margin:0;font-size:15px;color:rgba(247,241,227,.85)}
+
+/* cinematic rail */
+#table{padding:clamp(70px,10vw,120px) 0 40px;background:linear-gradient(180deg,var(--night),#0b1238)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(16px,calc((100% - 1240px)/2)) 30px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.shot{flex:0 0 min(78vw,420px);scroll-snap-align:center;border-radius:26px;overflow:hidden;position:relative;aspect-ratio:4/5;background:#111;box-shadow:0 30px 60px -30px #000;border:1px solid var(--line)}
+.shot.wide{flex-basis:min(88vw,640px);aspect-ratio:auto}
+.shot img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease-out}
+.shot.on img{transform:scale(1.14)}
+.shot figcaption{position:absolute;inset:auto 0 0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(5,8,26,.9));font:700 18px/1.3 var(--disp)}
+.shot figcaption small{display:block;font:500 13px/1.4 var(--body);color:var(--gold2)}
+.rnav{display:flex;gap:10px;justify-content:flex-start}
+.rnav button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(247,241,227,.06);font-size:20px}
+
+/* joker world */
+#joker{padding:clamp(80px,11vw,140px) 0;overflow:hidden;background:radial-gradient(80% 60% at 50% 30%,#2a58d8 0%,#163596 40%,#0b1c5e 75%,#081343 100%)}
+#joker .rays{position:absolute;left:50%;top:10%;width:1200px;height:1200px;margin-left:-600px;background:repeating-conic-gradient(from 0deg,rgba(247,220,142,.10) 0 6deg,transparent 6deg 18deg);mask:radial-gradient(closest-side,#000 10%,transparent 70%);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 70%);animation:spin 80s linear infinite;pointer-events:none}
+@keyframes spin{to{rotate:360deg}}
+.jhead{position:relative;display:grid;gap:26px;justify-items:center;text-align:center}
+.jhead img{width:min(400px,68vw);filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.jhead p{max-width:58ch;font-size:17px;color:rgba(247,241,227,.86);margin:0}
+.jrail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(16px,calc((100% - 1240px)/2)) 10px;scrollbar-width:none;position:relative}
+.jrail::-webkit-scrollbar{display:none}
+.jc{flex:0 0 min(62vw,260px);scroll-snap-align:start;border-radius:22px;overflow:hidden;background:rgba(5,10,40,.45);border:1px solid rgba(247,220,142,.3);text-align:start;padding:0}
+.jc img{aspect-ratio:1;object-fit:cover;width:100%}
+.jc b{display:block;padding:12px 14px 14px;font:700 15px/1.4 var(--disp)}
+
+/* showroom */
+#products{padding:clamp(70px,10vw,120px) 0}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;margin:22px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #dccca5;background:#fff;color:var(--ink);font:700 14.5px/1 var(--disp)}
+.chip[aria-pressed=true]{background:var(--night);color:var(--gold2);border-color:var(--night)}
+.chip span{opacity:.55;margin-inline-start:6px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{border:0;padding:0;text-align:start;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(11,16,51,.55);display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s;animation:cardIn .55s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(11,16,51,.6)}
+.card .ph{position:relative;aspect-ratio:1;overflow:hidden;background:#e9e2d0}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.06)}
+.card .tx{padding:12px 14px 16px}
+.card b{display:block;font:700 15.5px/1.4 var(--disp);color:var(--ink)}
+.card small{color:var(--gold3);font:600 12.5px/1.4 var(--disp)}
+
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:80;display:grid;align-items:end;justify-items:center;background:rgba(4,6,20,.7);opacity:0;visibility:hidden;transition:.3s}
+#sheet.open{opacity:1;visibility:visible}
+#sheet .pan{width:min(980px,100%);max-height:92svh;overflow:auto;background:var(--ivory);color:var(--ink);border-radius:28px 28px 0 0;transform:translateY(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:grid}
+#sheet.open .pan{transform:none}
+@media(min-width:820px){#sheet{align-items:center}#sheet .pan{border-radius:28px;grid-template-columns:1fr 1fr}}
+#sheet .pim{position:relative;background:#0b1033}
+#sheet .pim img{width:100%;aspect-ratio:1;object-fit:cover}
+#sheet .pbody{padding:24px 22px 28px}
+#sheet h3{font-size:clamp(24px,4.5vw,32px);margin:6px 0 12px}
+#sheet .cat{font:700 13px/1 var(--disp);color:var(--gold3)}
+#sheet .desc p{margin:0 0 8px;color:#2a2f52}
+#sheet ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+#sheet li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+#sheet li::before{content:"✓";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--ggrad);color:#2a1a02;font:900 13px/22px var(--disp);text-align:center}
+#sheet .meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#sheet .meta span{padding:8px 12px;border-radius:12px;background:#fff;border:1px solid #e3d5b4;font:600 13.5px/1.2 var(--disp)}
+#sheet .close{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(7,11,36,.7);color:#fff;font-size:24px;line-height:1}
+#sheet .ask{margin-top:16px;padding:16px;border-radius:18px;background:var(--night);color:var(--ivory)}
+#sheet .ask b{font-family:var(--disp)}
+#sheet .ask a{color:var(--gold2);font-weight:700;text-decoration:none;direction:ltr;unicode-bidi:embed}
+
+/* spotlight */
+#spot{padding:clamp(70px,10vw,120px) 0;background:radial-gradient(60% 50% at 50% 30%,#1a2160,var(--night) 70%);overflow:hidden}
+.sstage{position:relative;height:clamp(440px,70vw,600px);margin-top:20px;display:grid;place-items:center}
+.cone{position:absolute;top:-10%;left:50%;width:min(700px,120vw);height:115%;translate:-50% 0;background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(247,220,142,.22) 172deg,rgba(247,220,142,.32) 180deg,rgba(247,220,142,.22) 188deg,transparent 200deg);pointer-events:none}
+.gname{position:absolute;top:8%;left:0;right:0;text-align:center;font:900 clamp(60px,15vw,170px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px rgba(247,220,142,.28);white-space:nowrap;overflow:hidden;transition:opacity .5s}
+.podium{position:absolute;bottom:6%;left:50%;translate:-50% 0;width:min(420px,78vw);aspect-ratio:4/1;border-radius:50%;background:radial-gradient(closest-side,#f7dc8e,#b9781a 60%,#3a2507 100%);box-shadow:0 0 70px rgba(247,220,142,.45),0 30px 50px -10px #000;opacity:.9}
+.sitem{position:absolute;bottom:13%;left:50%;height:62%;translate:-50% 0;opacity:0;transform:translateY(30px) scale(.92);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sitem.on{opacity:1;transform:none;pointer-events:auto}
+.sitem img{height:100%;width:auto;max-width:80vw;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));-webkit-box-reflect:below 2px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
+.sctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.sctl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(247,241,227,.06);font-size:20px}
+.sname{min-width:200px;text-align:center;font:700 18px/1.3 var(--disp)}
+.sname small{display:block;color:var(--gold2);font:500 13px/1.5 var(--body)}
+
+/* story */
+#story{padding:clamp(70px,10vw,120px) 0;background:var(--night2)}
+.tl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(16px,calc((100% - 1240px)/2)) 20px;scrollbar-width:none;position:relative}
+.tl::-webkit-scrollbar{display:none}
+.st{flex:0 0 min(80vw,340px);scroll-snap-align:center;position:relative;padding:26px 22px 24px;border-radius:26px;background:linear-gradient(160deg,rgba(247,241,227,.07),rgba(247,241,227,.02));border:1px solid var(--line);overflow:hidden}
+.st .yr{font:900 clamp(64px,14vw,92px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--gold);display:block;margin-bottom:6px}
+.st h3{font-size:22px;margin-bottom:8px;color:var(--gold2)}
+.st p{margin:0;color:rgba(247,241,227,.8)}
+.st::after{content:"";position:absolute;top:56px;inset-inline-end:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,169,59,.35),transparent)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.dots i{width:8px;height:8px;border-radius:9px;background:rgba(247,241,227,.25);transition:.3s}
+.dots i.on{width:26px;background:var(--gold)}
+
+/* numbers */
+#nums{padding:clamp(60px,9vw,110px) 0;background:var(--ivory);color:var(--ink)}
+.ngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(min-width:900px){.ngrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.n{padding:24px 18px;border-radius:24px;background:#fff;border:1px solid #eadcbc;text-align:center}
+.n b{display:block;font:900 clamp(34px,7vw,54px)/1.1 var(--disp);color:var(--navy);direction:ltr}
+.n span{color:var(--mute);font-weight:600}
+.quote{margin-top:clamp(50px,8vw,90px);display:grid;gap:18px;justify-items:center;text-align:center}
+.quote q{font:700 clamp(24px,4.4vw,40px)/1.7 "Amiri",serif;max-width:30ch;quotes:"«" "»";color:var(--ink)}
+.quote q::before,.quote q::after{color:var(--gold)}
+.quote small{font:700 14px/1 var(--disp);color:var(--gold3)}
+
+/* reach */
+#reach{padding:clamp(70px,10vw,120px) 0;overflow:hidden}
+.rgrid{display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.rgrid{grid-template-columns:1fr 1fr}}
+.radar{position:relative;aspect-ratio:1;width:min(460px,86vw);margin-inline:auto;border-radius:50%;background:radial-gradient(closest-side,rgba(29,63,176,.35),transparent);}
+.radar i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(247,220,142,.55);animation:pulse 4.5s linear infinite;opacity:0}
+.radar i:nth-child(2){animation-delay:1.5s}.radar i:nth-child(3){animation-delay:3s}
+@keyframes pulse{0%{transform:scale(.1);opacity:.9}100%{transform:scale(1);opacity:0}}
+.radar .grid2{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 44px,rgba(247,241,227,.07) 44px 45px),conic-gradient(from 0deg,transparent 0 330deg,rgba(247,220,142,.28) 360deg);animation:spin 6s linear infinite}
+.radar .core{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;justify-items:center;gap:8px}
+.radar .core i{position:static;animation:none;opacity:1;width:18px;height:18px;border:0;background:var(--gold);box-shadow:0 0 0 8px rgba(226,169,59,.25),0 0 30px var(--gold)}
+.radar .core b{font:800 18px/1 var(--disp)}
+
+/* contact */
+#contact{padding:clamp(70px,10vw,120px) 0 120px;background:linear-gradient(180deg,var(--night),#04061a)}
+.cgrid{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cc{padding:22px;border-radius:24px;background:rgba(247,241,227,.05);border:1px solid var(--line)}
+.cc h3{font-size:18px;color:var(--gold2);margin-bottom:12px}
+.cc .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(247,241,227,.08)}
+.cc .row:first-of-type{border-top:0}
+.cc .num{font:700 19px/1.2 var(--disp);direction:ltr;text-decoration:none}
+.cp{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;font:600 13px/1 var(--disp);color:var(--gold2)}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:600 14px/1 var(--disp)}
+footer{background:#04061a;border-top:1px solid var(--line);padding:40px 0 90px;text-align:center}
+footer .plq{display:inline-block;background:var(--ivory);border-radius:22px;padding:12px}
+footer .plq img{width:150px}
+footer p{color:rgba(247,241,227,.55);font-size:13.5px;margin:16px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#splash{display:none}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="in"><img src="img/mark-light.webp" alt=""><b>مدى البلاد</b></div></div>
+
+<header id="hdr">
+  <div class="wrap hbar">
+    <a class="brand" href="#hero" aria-label="مدى البلاد"><img src="img/mark-light.webp" alt="" width="46" height="27"><span>مدى البلاد<small>MADA ALBILAD COMPANY</small></span></a>
+    <nav class="desk" aria-label="القائمة">
+      <a href="#about">من نحن</a><a href="#products">منتجاتنا</a><a href="#joker">جوكر</a><a href="#story">قصتنا</a><a href="#reach">فروعنا</a><a href="#contact">تواصل معنا</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="فتح القائمة"><i></i></button>
+  </div>
+</header>
+<div id="menu" role="dialog" aria-label="القائمة">
+  <button class="x" id="mx" aria-label="إغلاق">×</button>
+  <a href="#about">من نحن</a><a href="#products">منتجاتنا</a><a href="#joker">عالم جوكر</a><a href="#story">قصتنا</a><a href="#reach">فروعنا</a><a href="#contact">تواصل معنا</a>
+</div>
+<div class="badge">تصميم مقترح · ليس الموقع الرسمي</div>
+
+<main>
+<section id="hero">
+  <div class="sky"><div class="beam"></div><div class="beam b2"></div><div class="dust"></div></div>
+  <div class="wrap hcopy">
+    <span class="eyebrow">شركة مدى البلاد للتجارة العامة</span>
+    <h1>مدى <span class="gtext">البلاد</span></h1>
+    <p>شركة عراقية رائدة في استيراد وتصدير المواد الغذائية والمنظفات، بعلامات صارت مرادفًا للجودة والثقة.</p>
+    <div class="hcta"><a class="btn gold" href="#products">استكشف منتجاتنا</a><a class="btn ghost" href="#contact">تواصل معنا</a></div>
+  </div>
+  <div class="stage" id="stage" aria-label="منتجات مختارة، اسحب لتدويرها">
+    <div class="bigw" aria-hidden="true">مدى</div><div class="horizon"></div><div class="ring"></div>
+    <div class="stagehint">اسحب لتدوير المنتجات، والمس أي منتج لتفاصيله</div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="tr" id="tick"></div></div>
+
+<section id="about" class="ivory">
+  <div class="wrap">
+    <span class="eyebrow">من نحن</span>
+    <p class="manifesto" id="mani">من بدايات بسيطة إلى توسع مستمر، تقدمنا بثبات عبر فروع متعددة وشراكات محلية مميزة حتى أصبحنا جزءًا من كل بيت.</p>
+    <div class="agrid">
+      <div class="rv">
+        <p class="lead" style="margin-top:0">مدى البلاد شركة عراقية رائدة في مجال استيراد وتصدير المواد الغذائية والمنظفات. على مدار السنوات، بنينا سمعة قوية وموثوقة في السوق العراقي من خلال تقديم منتجات عالية الجودة تُلبي تطلعات عملائنا الكرام.</p>
+        <p class="lead">توسعنا في عدة محافظات عراقية من خلال فروع ووكالات موزعة بعناية، مما يُسهل وصول منتجاتنا إلى كافة الأسواق والماركتات.</p>
+      </div>
+      <div class="rv">
+        <div class="brands4">
+          <div><b>جوكر</b><small>علامتنا الأولى</small></div>
+          <div><b>أهلنا</b><small>أرز بسمتي أبيض</small></div>
+          <div><b>القلعة</b><small>شاي بالهيل</small></div>
+          <div><b>المميز</b><small>أرز ومنتجات مختارة</small></div>
+        </div>
+        <div class="joinfo"><img src="img/joker.webp" alt="شعار جوكر" loading="lazy"><p>جوكر ليست مجرد علامة تجارية بل قصة نجاح، بدأت بأرز هندي فاخر نال ثقة العراقيين.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="table">
+  <div class="wrap">
+    <span class="eyebrow">على مائدة كل بيت</span>
+    <h2 class="h2">أطباق تبدأ <span class="gtext">بمنتجاتنا</span></h2>
+    <div class="rnav"><button id="tprev" aria-label="السابق">→</button><button id="tnext" aria-label="التالي">←</button></div>
+  </div>
+  <div class="rail" id="trail"></div>
+</section>
+
+<section id="joker">
+  <div class="rays"></div>
+  <div class="wrap jhead">
+    <span class="eyebrow">عالم جوكر</span>
+    <img src="img/joker.webp" alt="شعار جوكر" loading="lazy" width="760" height="550">
+    <p>بدأت جوكر بأرز هندي فاخر نال ثقة العراقيين، ثم توسعت لتشمل منتجات غذائية متنوعة ومنظفات تلائم احتياجات البيت العراقي. نفخر بمنتجات جوكر التي تجمع بين الجودة والموثوقية، وتجعلها الخيار الأول للعائلات.</p>
+  </div>
+  <div class="jrail" id="jrail"></div>
+</section>
+
+<section id="products" class="ivory">
+  <div class="wrap">
+    <span class="eyebrow">منتجاتنا</span>
+    <h2 class="h2">تشكيلة لكل مطبخ</h2>
+    <p class="lead">المس أي منتج لترى صورته كاملة وتفاصيله.</p>
+    <div class="chips" id="chips" role="toolbar" aria-label="تصنيف المنتجات"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="spot">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow">تحت الضوء</span>
+    <h2 class="h2">منتج <span class="gtext">على المنصة</span></h2>
+  </div>
+  <div class="sstage" id="sstage"><div class="cone"></div><div class="gname" id="ghost"></div><div class="podium"></div></div>
+  <div class="sctl"><button id="sprev" aria-label="السابق">→</button><div class="sname" id="sname"></div><button id="snext" aria-label="التالي">←</button></div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <span class="eyebrow">قصة مدى البلاد</span>
+    <h2 class="h2">رحلة من الشغف والتميز</h2>
+    <p class="lead">بدأت مدى البلاد من شغف بالجودة والتميز، وتحولت إلى علامة تجارية موثوقة في سوق المنتجات الغذائية المحلية والعالمية.</p>
+  </div>
+  <div class="tl" id="tl"></div>
+  <div class="dots" id="tdots"></div>
+</section>
+
+<section id="nums">
+  <div class="wrap">
+    <span class="eyebrow">إحصائيات تميزنا</span>
+    <div class="ngrid" id="ngrid"></div>
+    <div class="quote rv">
+      <span class="eyebrow">كلمة رئيس مجلس الإدارة</span>
+      <q>نحن نؤمن بأن النجاح يأتي من الالتزام بالجودة، والعمل الجماعي، وتقديم الأفضل دائماً لعملائنا الكرام.</q>
+    </div>
+  </div>
+</section>
+
+<section id="reach">
+  <div class="wrap rgrid">
+    <div class="rv">
+      <span class="eyebrow">فروع مدى البلاد</span>
+      <h2 class="h2">مدانا يصل <span class="gtext">إلى كل مكان</span></h2>
+      <p class="lead">نحن نغطي العديد من المناطق، مع شبكة توزيع واسعة وفروع موزعة لتلبية احتياجات عملائنا في كل مكان.</p>
+      <p class="lead">وصلنا إلى جميع أنحاء البلاد من خلال شبكة موزعين معتمدين وفروع متخصصة، مع الحفاظ على جودة منتجاتنا وخدماتنا.</p>
+    </div>
+    <div class="radar" aria-hidden="true"><div class="grid2"></div><i></i><i></i><i></i><div class="core"><i></i><b>بغداد</b></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <span class="eyebrow">تواصل معنا</span>
+    <h2 class="h2">نحن هنا <span class="gtext">لخدمتكم</span></h2>
+    <div class="cgrid">
+      <div class="cc"><h3>الإدارة</h3>
+        <div class="row"><a class="num" href="tel:07711192111">07711192111</a><button class="cp" data-c="07711192111">نسخ</button></div>
+        <div class="row"><a class="num" href="tel:07726000001">07726000001</a><button class="cp" data-c="07726000001">نسخ</button></div>
+      </div>
+      <div class="cc"><h3>المبيعات</h3>
+        <div class="row"><a class="num" href="tel:07811997336">07811997336</a><button class="cp" data-c="07811997336">نسخ</button></div>
+        <div class="row"><a class="num" href="tel:07833922020">07833922020</a><button class="cp" data-c="07833922020">نسخ</button></div>
+      </div>
+      <div class="cc"><h3>واتساب والبريد</h3>
+        <div class="row"><a class="num" href="https://wa.me/9647811997336">+964 781 199 7336</a><button class="cp" data-c="+9647811997336">نسخ</button></div>
+        <div class="row"><span class="num" style="font-size:16px">info@madaa-albilad.com</span><button class="cp" data-c="info@madaa-albilad.com">نسخ</button></div>
+        <div class="row"><span>العراق، بغداد</span></div>
+      </div>
+    </div>
+    <div class="soc" style="margin-top:22px">
+      <a href="https://www.facebook.com/MadaAlbiladCo">فيسبوك</a><a href="https://www.instagram.com/mada.albilad/">إنستغرام</a><a href="https://www.tiktok.com/@mada.albilad">تيك توك</a><a href="https://www.linkedin.com/company/mada-albilad">لينكدإن</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="plq"><img src="img/logo-full.webp" alt="شعار شركة مدى البلاد" loading="lazy"></div>
+  <p>نموذج تصميم مقترح لموقع شركة مدى البلاد، معروض للنقاش وليس الموقع الرسمي. الموقع الرسمي: <a href="https://www.madaa-albilad.com/">madaa-albilad.com</a></p>
+</footer>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
+  <div class="pan">
+    <div class="pim"><img id="simg" alt=""><button class="close" id="sclose" aria-label="إغلاق">×</button></div>
+    <div class="pbody">
+      <span class="cat" id="scat"></span>
+      <h3 id="stitle"></h3>
+      <div class="desc" id="sdesc"></div>
+      <div class="ask"><b>للاستفسار عن هذا المنتج</b><br>المبيعات: <a href="tel:07811997336">07811997336</a> · <a href="tel:07833922020">07833922020</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const C={r:"الأرز",p:"الشعرية والمعكرونة",t:"الشاي والقهوة",c:"المعلبات والبقوليات",o:"الزيتون والخل والزيوت"};
+const P=[
+ [43,"أرز جوكر بسمتي","r","تمتع بأشهى الأطباق مع أرز جوكر بسمتي الهندي 1121 سيلّا، المعروف بجودته العالية ورائحته الزكية وطعمه المميز.|أرز طويل الحبة، لا يتكسر بسهولة، ويحتفظ بشكله عند الطهي.|مثالي لتحضير البرياني، الكبسة، المندي، وغيرها من الأطباق الشرقية والعالمية.|تم استيراده من الهند بعناية ليناسب ذوقك الرفيع.",["حبة طويلة وثابتة","طعم ورائحة فاخرة","مناسب لجميع أنواع الطبخ"],["الوزن: 5 كجم","بلد المنشأ: الهند"]],
+ [44,"أرز أهلنا بسمتي أبيض","r","أرز أهلنا بسمتي الأبيض ستيم 1121 هو الخيار المثالي لعشاق الجودة والطعم الأصيل.|يمتاز بحبته الطويلة ومظهره النقي الأبيض، ويُطهى بسهولة ليمنحك قواماً مثاليًا لا يتكسر ولا يلتصق.|مناسب للطبخ اليومي وكذلك لأشهر الأطباق مثل الكبسة، المجبوس، المندي، والبرياني.",["أرز أبيض بخار فاخر","طهي سهل وسريع","مثالي لجميع أنواع الطبخ"],["الوزن: 4.5 كجم","بلد المنشأ: الهند"]],
+ [45,"أرز أبو علي","r","أرز أبو علي سيلا طويل الحبة هو خيارك المثالي لأشهى الأطباق اليومية والمناسبات.|يتميز بطعمه الأصيل ورائحته الزكية التي تعكس جودة الأرز الهندي الفاخر.|حبة طويلة لا تتكسر، تحافظ على شكلها أثناء الطهي، ومناسبة للبرياني، الكبسة، المندي وغيرها من الأكلات.",["طعم ورائحة تقليدية أصيلة","حبة طويلة وثابتة","مثالي للأطباق الشرقية والخليجية"],["الوزن: 10 كجم","بلد المنشأ: الهند"]],
+ [46,"رز الطاووس الذهبي","r","تمتع بأرز الطاووس الذهبي، بسمتي هندي طويل الحبة، ذو رائحة زكية وطعم شهي. مثالي للمناسبات والولائم.",["حبوب طويلة لا تلتصق","طهي مثالي وسريع","عبوة اقتصادية"]],
+ [47,"أرز ريم","r"],[48,"أرز أفندي","r"],[49,"أرز الأصيل","r"],[50,"أرز المميز","r"],[51,"أرز سيلا أبو علي","r"],
+ [61,"شعرية جوكر","p","شعرية جوكر الرفيعة، مثالية لتحضير المقلوبة، الكبسة، أو الحلويات الشرقية مثل الشعيرية بالحليب. مصنوعة من أجود أنواع القمح لضمان طعم شهي وقوام مثالي."],
+ [62,"شعرية جوكر","p"],[63,"شعرية جوكر دوائر","p"],[64,"معكرونة صغيرة","p"],[65,"معكرونة برينة","p"],[66,"معكرونة برينة خشنة","p"],
+ [52,"شاي جوكر سيلاني أسود بالهيل · فاخر","t","استمتع بمذاق فريد يجمع بين قوة الشاي السيلاني الأصيل ونكهة الهيل العطرية في كل رشفة.|شاي جوكر الأسود بالهيل يقدم لك تجربة غنية وعميقة، مثالية لبدء يومك أو لوقت الاسترخاء بعد عناء اليوم.|تم اختيار أوراق الشاي بعناية، ومزجها بأجود أنواع الهيل ليمنحك كوبًا يوقظ الحواس ويبعث على الدفء.",["نكهة قوية وغنية","رائحة فواحة بالهيل الطبيعي","مثالي مع الحليب أو بدون","يضبط المزاج ويبعث على النشاط"],["النوع: شاي أسود سيلاني ممزوج بالهيل","بلد المنشأ: سريلانكا"]],
+ [53,"شاي القلعة بالهيل","t","استمتع بمذاق الشاي الأصيل مع شاي القلعة بالهيل. نكهة عربية فاخرة، تجمع بين قوة الشاي ونكهة الهيل المميزة. عبوة تحتوي على 10 أكياس."],
+ [54,"شاي الطبيعة","t"],
+ [55,"قهوة جوكر الفورية","t","ابدأ يومك بانتعاش مع قهوة جوكر الفورية الغنية بالنكهة والطعم المتوازن.|محضّرة من أجود حبوب البن ومحمّصة بعناية لتحافظ على نكهتها الأصلية.|سهلة التحضير، فقط أضف الماء الساخن واستمتع بكوب قهوة يوقظ الحواس ويمنحك الطاقة.",["طعم غني وقوي","تحضير سريع وسهل","مثالية للمنزل أو المكتب","مصنوعة من أجود أنواع البن"],["الوزن: 90 جرام","النوع: قهوة فورية"]],
+ [56,"قهوة جوكر بلاستك","t"],[57,"قهوة جوكر زجاج","t"],
+ [67,"حمص معلب · فول مدمس","c","استمتع بمذاق الحمص الطبيعي عالي الجودة من جوكر، المحضر بعناية ليمنحك طعماً غنياً ومغذياً. مثالي كوجبة خفيفة أو كمكون رئيسي في وصفاتك اليومية.",["خالٍ من المواد الحافظة","جاهز للتقديم","مناسب للنباتيين"]],
+ [68,"حمص جوكر","c","حمص جاهز من جوكر، مثالي لتحضير الحمص، الفلافل، والسلطات. يتميز بطراوته وجودته العالية، ليمنحك طعماً أصيلاً ومغذياً."],
+ [69,"فاصوليا بيضاء جوكر","c","فاصوليا بيضاء من جوكر مختارة بعناية، ذات جودة ممتازة، مثالية لتحضير أشهى الأطباق المنزلية التقليدية. غنية بالبروتين والألياف، وتضيف نكهة غنية لأي وصفة."],
+ [70,"بزاليا بالجزر جوكر","c"],[71,"فول مدمس باقلاء","c"],[72,"ذرة حلوة جوكر","c"],[73,"سردين بزيت الصويا النباتي","c"],[74,"سمك تونة","c"],[75,"سردين في زيت نباتي والفلفل","c"],
+ [76,"زيتون أسود حبة كاملة","o"],[77,"زيتون أسود شرائح جوكر","o"],[78,"زيتون أسود ناشف","o"],
+ [79,"خل التفاح جوكر","o","خل تفاح طبيعي من جوكر، مثالي للاستخدام في الطهي، السلطات، والتنظيف الصحي. نكهة منعشة وفوائد صحية متعددة في كل قطرة."],
+ [80,"خل أبيض","o"],[81,"خل طبيعي","o"],
+ [82,"زيت زيتون جوكر","o","زيت زيتون نقي عالي الجودة من جوكر، مناسب للطهي والسلطات. مستخلص من أجود أنواع الزيتون الطبيعي لإضافة نكهة غنية وصحية لكل وجبة."],
+ [83,"زيت زيتون مكرر جوكر","o","زيت الزيتون المكرر من جوكر مثالي للطهي والقلي، يتمتع بنكهة خفيفة وقيمة غذائية عالية. خيار صحي لكل مطبخ.",["مناسب للقلي والطهي","غني بالدهون الصحية","سعة 5 لتر اقتصادية"]],
+ [84,"زيت الزيتون 5 لتر صافي","o"]
+];
+const byId=Object.fromEntries(P.map(p=>[p[0],p]));
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* header + menu */
+const hdr=$("#hdr"),hero=$("#hero");
+new IntersectionObserver(e=>hdr.classList.toggle("solid",!e[0].isIntersecting),{rootMargin:"-70px 0px 0px 0px",threshold:0}).observe($("#hcopyEnd")||hero.querySelector(".hcta"));
+const menu=$("#menu");
+$("#burger").onclick=()=>menu.classList.add("open");
+$("#mx").onclick=()=>menu.classList.remove("open");
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
+
+/* reveal */
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvo.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll(".rv").forEach(el=>rvo.observe(el));
+const mani=$("#mani");
+mani.innerHTML=mani.textContent.split(" ").map((w,i)=>`<span class="w" style="transition-delay:${i*60}ms">${esc(w)}</span>`).join(" ");
+rvo.observe(mani);
+
+/* ticker */
+const brands=["جوكر","أهلنا","القلعة","المميز","أبو علي","الطاووس الذهبي","ريم","أفندي","الأصيل","الطبيعة"];
+const half=brands.map(b=>`<span>${b}</span>`).join("");
+$("#tick").innerHTML=half+half;
+
+/* hero orbit */
+const stage=$("#stage"),orbIds=[84,55,72,65,75,64,66];
+const orbs=orbIds.map(id=>{const b=document.createElement("button");b.className="orb";b.setAttribute("aria-label",byId[id][1]);b.innerHTML=`<img src="img/c${id}.webp" alt="" draggable="false">`;b.onclick=()=>{if(!dragMoved)openP(id)};stage.appendChild(b);return b});
+let ang=0,vel=RM?0:0.0035,drag=null,dragMoved=false,run=false,raf=0;
+function layout(){
+  const W=stage.clientWidth,R=Math.min(W*0.42,430),n=orbs.length;
+  orbs.forEach((o,i)=>{const t=ang+i*2*Math.PI/n,x=Math.sin(t)*R,z=Math.cos(t),s=.52+.48*(z+1)/2,y=-z*Math.min(30,W*.04);
+    o.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(3)})`;o.style.opacity=(.38+.62*(z+1)/2).toFixed(2);o.style.zIndex=Math.round(z*50)+60});
+}
+function tick(){ if(!drag){ang+=vel;vel+=((RM?0:0.0035)-vel)*0.02} layout(); raf=run?requestAnimationFrame(tick):0}
+new IntersectionObserver(e=>{run=e[0].isIntersecting&&!document.hidden;if(run&&!raf)raf=requestAnimationFrame(tick)}).observe(stage);
+const pauseOff=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)));
+["#hero","#joker","#reach","#spot",".ticker"].forEach(q=>pauseOff.observe(document.querySelector(q)));
+document.addEventListener("visibilitychange",()=>{run=!document.hidden&&stage.getBoundingClientRect().bottom>0;if(run&&!raf)raf=requestAnimationFrame(tick)});
+stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,a:ang,t:performance.now()};dragMoved=false});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)dragMoved=true;const na=drag.a-dx/220;vel=(na-ang);ang=na});
+addEventListener("pointerup",()=>{drag=null});
+layout();
+
+/* cinematic rail */
+const shots=[[43,"أرز جوكر بسمتي","حبة طويلة لا تتكسر"],[52,"شاي جوكر","سيلاني أسود بالهيل"],[68,"حمص جوكر","جاهز للتقديم",1],[46,"رز الطاووس الذهبي","للمناسبات والولائم"],[82,"زيت زيتون جوكر","للطهي والسلطات"],[70,"بزاليا بالجزر","من تشكيلة جوكر",1],[48,"أرز أفندي","بسمتي سيلا حبة طويلة"],[73,"سردين جوكر","بزيت الصويا النباتي",1],[61,"شعرية جوكر","للمقلوبة والكبسة"],[47,"أرز ريم","هندي حبة طويلة"]];
+const trail=$("#trail");
+trail.innerHTML=shots.map(s=>`<figure class="shot${s[3]?" wide":""}" data-id="${s[0]}"><img src="img/p${s[0]}.webp" alt="${esc(s[1])}" loading="lazy" decoding="async"><figcaption>${esc(s[1])}<small>${esc(s[2])}</small></figcaption></figure>`).join("");
+const so=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("on",e.isIntersecting)),{root:trail,threshold:.6});
+trail.querySelectorAll(".shot").forEach(s=>{so.observe(s);s.onclick=()=>openP(+s.dataset.id)});
+const step=d=>trail.scrollBy({left:d*Math.min(440,trail.clientWidth*.8),behavior:"smooth"});
+$("#tnext").onclick=()=>step(-1);$("#tprev").onclick=()=>step(1);
+
+/* joker rail */
+$("#jrail").innerHTML=[43,52,55,61,65,67,68,69,72,73,77,79,82,83].map(id=>`<button class="jc" data-id="${id}"><img src="img/p${id}.webp" alt="" loading="lazy" decoding="async"><b>${esc(byId[id][1])}</b></button>`).join("");
+$("#jrail").onclick=e=>{const b=e.target.closest(".jc");if(b)openP(+b.dataset.id)};
+
+/* showroom */
+let cat="all";
+const chips=$("#chips"),grid=$("#grid");
+function drawChips(){const cats=[["all","الكل",P.length],...Object.entries(C).map(([k,v])=>[k,v,P.filter(p=>p[2]==k).length])];
+  chips.innerHTML=cats.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}<span>${c[2]}</span></button>`).join("")}
+function drawGrid(){grid.innerHTML=P.filter(p=>cat=="all"||p[2]==cat).map((p,i)=>`<button class="card" data-id="${p[0]}" style="animation-delay:${Math.min(i,12)*40}ms"><div class="ph"><img src="img/p${p[0]}.webp" alt="" loading="lazy" decoding="async"></div><div class="tx"><b>${esc(p[1])}</b><small>${C[p[2]]}</small></div></button>`).join("")}
+chips.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawChips();drawGrid()};
+grid.onclick=e=>{const b=e.target.closest(".card");if(b)openP(+b.dataset.id)};
+drawChips();drawGrid();
+
+/* sheet */
+const sheet=$("#sheet");let lastF=null;
+function openP(id){const p=byId[id];if(!p)return;lastF=document.activeElement;
+  $("#simg").src=`img/p${id}.webp`;$("#simg").alt=p[1];$("#scat").textContent=C[p[2]];$("#stitle").textContent=p[1];
+  const d=p[3]?p[3].split("|").map(t=>`<p>${esc(t)}</p>`).join(""):"";
+  const f=p[4]?`<ul>${p[4].map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"";
+  const m=p[5]?`<div class="meta">${p[5].map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:"";
+  $("#sdesc").innerHTML=d+f+m;
+  sheet.classList.add("open");document.body.style.overflow="hidden";$("#sclose").focus()}
+function closeP(){sheet.classList.remove("open");document.body.style.overflow="";lastF&&lastF.focus&&lastF.focus()}
+$("#sclose").onclick=closeP;sheet.onclick=e=>{if(e.target===sheet)closeP()};
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeP();menu.classList.remove("open")}});
+
+/* spotlight */
+const sIds=[[84,"زيت الزيتون 5 لتر","جوكر"],[55,"قهوة جوكر الفورية","90 جرام"],[72,"ذرة حلوة","جوكر"],[75,"سردين بالفلفل","جوكر"],[65,"معكرونة برينة","جوكر"],[64,"معكرونة صغيرة","جوكر"]];
+const sst=$("#sstage");
+const sEls=sIds.map(s=>{const d=document.createElement("button");d.className="sitem";d.style.background="none";d.style.border="0";d.style.padding="0";d.setAttribute("aria-label",s[1]);d.innerHTML=`<img src="img/c${s[0]}.webp" alt="" loading="lazy">`;d.onclick=()=>openP(s[0]);sst.appendChild(d);return d});
+let si=0,stimer=0,svis=false;
+function showS(i){si=(i+sIds.length)%sIds.length;sEls.forEach((e,k)=>e.classList.toggle("on",k===si));$("#ghost").textContent=sIds[si][1];$("#sname").innerHTML=`${esc(sIds[si][1])}<small>${esc(sIds[si][2])}</small>`}
+function auto(){clearInterval(stimer);if(svis&&!RM)stimer=setInterval(()=>showS(si+1),4200)}
+$("#snext").onclick=()=>{showS(si+1);auto()};$("#sprev").onclick=()=>{showS(si-1);auto()};
+new IntersectionObserver(e=>{svis=e[0].isIntersecting;auto()}).observe(sst);
+showS(0);
+
+/* story */
+const story=[["2010","البداية المتواضعة","بدأت قصتنا من محل صغير في قلب المدينة، حيث كان حلمنا تقديم منتجات غذائية عالية الجودة للمستهلكين."],["2015","التوسع الأول","افتتحنا أول فرع رئيسي لنا، وبدأنا في توسيع نطاق منتجاتنا وخدماتنا لتلبية احتياجات عملائنا المتزايدة."],["2020","الانتشار الوطني","وصلنا إلى جميع أنحاء البلاد من خلال شبكة موزعين معتمدين وفروع متخصصة، مع الحفاظ على جودة منتجاتنا وخدماتنا."],["2025","نحو المستقبل","نواصل التزامنا بالابتكار والتطوير، مع التركيز على الاستدامة وتقديم منتجات صحية وعالية الجودة لعملائنا."]];
+const tl=$("#tl");tl.innerHTML=story.map(s=>`<article class="st"><span class="yr">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join("");
+$("#tdots").innerHTML=story.map(()=>"<i></i>").join("");
+const dots=[...document.querySelectorAll("#tdots i")],sts=[...tl.children];
+let tq=0;const tdot=()=>{tq=0;const r=tl.getBoundingClientRect(),cx=r.left+r.width/2;let k=0,b=1e9;sts.forEach((s,j)=>{const q=s.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-cx);if(d<b){b=d;k=j}});dots.forEach((d,j)=>d.classList.toggle("on",j===k))};
+tl.addEventListener("scroll",()=>{if(!tq)tq=requestAnimationFrame(tdot)},{passive:true});tdot();
+
+/* numbers */
+const nums=[[10000,"+","زبون راضٍ"],[95,"%+","جودة المواد"],[15,"","سنة خبرة"],[300,"+","منتج متنوع"]];
+const ng=$("#ngrid");ng.innerHTML=nums.map(n=>`<div class="n rv"><b data-n="${n[0]}" data-s="${n[1]}">0</b><span>${n[2]}</span></div>`).join("");
+ng.querySelectorAll(".rv").forEach(el=>rvo.observe(el));
+const fmt=v=>v.toLocaleString("en-US");
+const no=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;no.unobserve(e.target);const b=e.target,N=+b.dataset.n,S=b.dataset.s,t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(N*(1-Math.pow(1-k,3)));b.textContent=(S.startsWith("+")||S=="%+"?"+":"")+fmt(v)+(S=="%+"?"%":"");if(k<1)requestAnimationFrame(f)};
+  if(RM){b.textContent=(S?"+":"")+fmt(N)+(S=="%+"?"%":"")}else requestAnimationFrame(f)}),{threshold:.5});
+ng.querySelectorAll("b").forEach(b=>no.observe(b));
+
+/* copy */
+document.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="تم النسخ"}catch(e){b.textContent="انسخ يدويًا"}setTimeout(()=>b.textContent="نسخ",1800)});
+}
+</script>
+</body>
+</html>
